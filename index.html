@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e4">
+<title>Тегін онлайн сабақ — ИИ-менеджер | Фариза</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="description" content="ИИ-менеджер арқылы айына 1 000 000 теңге табыс табудың нақты 3 жолы. Күн сайын сағат 21:00-де тегін онлайн сабақ.">
+
+<script>
+/* =====================================================================
+   НАСТРОЙКИ — менять только здесь
+   ===================================================================== */
+// Ссылка WhatsApp, куда человек попадает после регистрации (группа или личный чат).
+var WHATSAPP_URL = ''; // например 'https://chat.whatsapp.com/XXXX' или 'https://wa.me/7700XXXXXXX'
+// Дата первого вебинара: раньше неё дата на плашке не показывается.
+var FIRST_WEBINAR = '2026-11-28';
+var WEBINAR_HOUR = 21;
+/* ===================================================================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* Тот же «изумрудно-кремовый» стиль, что у страницы Самата: одна светлая тема. */
+  :root {
+    --bg: #f6f0e4;
+    --ink: #17191c;
+    --muted: #8b8371;
+    --green: #12a383;
+    --green-2: #7fd8c0;
+    --green-dark: #0f766e;
+    --yellow: #f0d9a0;
+    --red: #dc2626;
+    --card: #fffdf8;
+    --field: #f3ecdd;
+    --line: #e6dcc8;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Onest, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  main { width: 100%; max-width: 440px; display: flex; flex-direction: column; text-align: center; }
+  h1, .badge, button, .gift b { font-family: Montserrat, Onest, sans-serif; }
+
+  /* --- плашки --- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 9px;
+    background: #ebe2d0; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; white-space: nowrap;
+  }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(18,163,131,.25); }
+  .badge.time { background: var(--yellow); font-size: 11px; }
+  .badge.time svg { width: 13px; height: 13px; }
+
+  /* --- заголовок --- */
+  h1 {
+    margin-top: 16px;
+    font-size: clamp(17px, 4.9vw, 21px); line-height: 1.3; font-weight: 800; letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  h1 b { color: var(--green-dark); white-space: nowrap; }
+  h1 .cur { color: var(--green); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead {
+    margin-top: 8px;
+    font-size: 13px; font-weight: 500; line-height: 1.45; color: #4a4f57;
+    text-wrap: balance;
+  }
+  .lead b { color: var(--ink); font-weight: 700; }
+
+  /* --- блок со спикером --- */
+  .hero { position: relative; height: 320px; min-height: 230px; margin-top: 6px; overflow: clip; }
+  .hero::before {
+    content: ""; position: absolute; left: 50%; bottom: -30px;
+    width: 280px; height: 280px; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(18,163,131,.24), rgba(18,163,131,0) 68%);
+  }
+  .hero img, .hero .ph { position: absolute; left: 50%; bottom: 0; height: 100%; transform: translateX(-50%); }
+  .hero img { max-width: none; top: 0; bottom: auto; height: 122%; }
+  .hero .ph { width: 220px; height: 92%; }
+
+  .tool {
+    position: absolute; display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px 5px 7px; border-radius: 999px;
+    background: rgba(255,253,248,.85); box-shadow: 0 4px 12px rgba(60,50,20,.08);
+    font-size: 11px; font-weight: 600; color: #8a919b; white-space: nowrap; z-index: 1;
+  }
+  .tool svg { width: 16px; height: 16px; flex: none; }
+  .tool.wa { right: 30px; top: 2%; transform: rotate(4deg); }
+  .tool.ig { right: 0; top: 14%; transform: rotate(-3deg); }
+  .tool.gpt { right: 22px; top: 26%; transform: rotate(3deg); }
+
+  .push {
+    position: absolute; left: 0; top: 7%; z-index: 1;
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 9px 6px 6px; border-radius: 11px;
+    background: rgba(255,253,248,.94); box-shadow: 0 6px 16px rgba(60,50,20,.12);
+    text-align: left; line-height: 1.2; transform: rotate(-4deg);
+    animation: pushin .7s .5s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  @keyframes pushin { from { opacity: 0; transform: translateY(-10px) rotate(-4deg) scale(.92); } }
+  .push .ico {
+    flex: none; width: 22px; height: 22px; border-radius: 6px;
+    background: var(--green-dark); color: #fff; display: grid; place-items: center;
+  }
+  .push .ico svg { width: 13px; height: 13px; }
+  .push .txt { font-size: 8.5px; font-weight: 500; color: #7b828c; white-space: nowrap; }
+  .push .sum { font-size: 11px; font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+
+  .who {
+    position: absolute; right: 0; bottom: 22px; max-width: 52%; z-index: 2;
+    padding: 6px 9px 7px; border-radius: 10px;
+    background: rgba(255,253,248,.92); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 16px rgba(60,50,20,.10);
+    text-align: left; line-height: 1.3;
+  }
+  .who strong { display: block; font-size: 12px; font-weight: 700; }
+  .who ul { list-style: none; margin-top: 2px; }
+  .who li { position: relative; padding-left: 8px; font-size: 9px; font-weight: 500; color: #5a616b; }
+  .who li::before { content: ""; position: absolute; left: 0; top: .55em; width: 3px; height: 3px; border-radius: 50%; background: var(--green); }
+
+  /* --- форма --- */
+  form {
+    position: relative; z-index: 3; margin-top: -18px; padding: 18px 16px 14px;
+    border-radius: 24px; background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 14px 34px rgba(60,50,20,.10);
+  }
+  label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .field {
+    display: flex; align-items: center; height: 50px; padding: 0 14px;
+    border: 2px solid transparent; border-radius: 14px; background: var(--field); transition: border-color .15s;
+  }
+  .field:focus-within { border-color: var(--green); }
+  .field.bad { border-color: var(--red); }
+  .field .flag { flex: none; font-size: 18px; line-height: 1; margin-right: 10px; }
+  input {
+    flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--ink);
+    font: inherit; font-size: 16px; font-weight: 500; outline: none;
+  }
+  input::placeholder { color: #b9b09c; }
+  .error { min-height: 16px; margin: 5px 0; color: var(--red); font-size: 12px; font-weight: 600; }
+  .error.ok { color: var(--green-dark); }
+  button {
+    position: relative; overflow: hidden;
+    width: 100%; height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    border: 0; border-radius: 16px;
+    background: linear-gradient(100deg, #0f766e 0%, #12a383 100%);
+    color: #fff; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em;
+    text-shadow: 0 1px 2px rgba(0,0,0,.18); cursor: pointer;
+    box-shadow: 0 12px 26px rgba(15,118,110,.34);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  button::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.65) 50%, transparent 100%);
+    transform: translateX(-130%) skewX(-18deg); animation: shine 2.5s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes shine { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(340%) skewX(-18deg); } }
+  button svg { width: 23px; height: 23px; flex: none; }
+  button:active { transform: translateY(1px); filter: brightness(.95); }
+  .consent { margin-top: 10px; color: var(--muted); font-size: 10.5px; font-weight: 500; line-height: 1.45; }
+
+  /* --- подарок: стикер с ноутбуком рядом с фото --- */
+  .gift {
+    position: absolute; left: 0; bottom: 34px; z-index: 2;
+    width: 112px; padding: 8px 8px 9px;
+    border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 10px 22px rgba(60,50,20,.16);
+    transform: rotate(-5deg);
+    animation: giftin .7s .9s cubic-bezier(.2,.9,.3,1.25) both, float 3.2s 1.6s ease-in-out infinite;
+  }
+  @keyframes giftin { from { opacity: 0; transform: translateY(14px) rotate(-5deg) scale(.85); } }
+  @keyframes float { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-5px); } }
+  .gift svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 7px rgba(0,0,0,.18)); }
+  .gift .ribbon {
+    position: absolute; top: -9px; right: -8px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--yellow); display: grid; place-items: center; font-size: 15px;
+    box-shadow: 0 3px 8px rgba(60,50,20,.2);
+  }
+  .gift .cap { margin-top: 5px; font-family: Montserrat, Onest, sans-serif; line-height: 1.1; }
+  .gift .cap b { display: block; font-size: 20px; font-weight: 800; color: var(--green-dark); }
+  .gift .cap span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+
+  @media (max-height: 700px) { .hero { height: 250px; } }
+  @media (prefers-reduced-motion: reduce) {
+    h1 .cur, .push, .gift, button::after { animation: none; }
+  }
+</style>
+
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="badge"><i></i>ТЕГІН ОНЛАЙН САБАҚ</div>
+    <div class="badge time">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="webDate"></span>21:00
+    </div>
+  </div>
+
+  <h1>2027 жылы айына кемі <b>1&nbsp;000&nbsp;000&nbsp;теңге</b> табыс әкелетін ИИ-менеджер мамандығын меңгер<span class="cur" aria-hidden="true">_</span></h1>
+  <p class="lead">Бизнестің сатылымын автоматтандыратын жаңа мамандықты үйреніңіз</p>
+
+  <div class="hero" id="hero">
+    <div class="push" role="img" aria-label="Табыс: + 1 000 000 ₸">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></div>
+      <div>
+        <div class="txt">Табыс</div>
+        <div class="sum">+ 1&nbsp;000&nbsp;000 ₸</div>
+      </div>
+    </div>
+
+    <div class="tool wa">
+      <svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.05c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07c0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29z"/></svg>
+      WhatsApp
+    </div>
+    <div class="tool ig">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#d6249f" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#d6249f" stroke="none"/></svg>
+      Instagram
+    </div>
+    <div class="tool gpt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.7" aria-hidden="true">
+        <ellipse cx="12" cy="8" rx="3.3" ry="5.4"/>
+        <ellipse cx="12" cy="8" rx="3.3" ry="5.4" transform="rotate(60 12 12)"/>
+        <ellipse cx="12" cy="8" rx="3.3" ry="5.4" transform="rotate(120 12 12)"/>
+        <ellipse cx="12" cy="8" rx="3.3" ry="5.4" transform="rotate(180 12 12)"/>
+        <ellipse cx="12" cy="8" rx="3.3" ry="5.4" transform="rotate(240 12 12)"/>
+        <ellipse cx="12" cy="8" rx="3.3" ry="5.4" transform="rotate(300 12 12)"/>
+      </svg>
+      ChatGPT
+    </div>
+
+    <!-- Заглушка вместо фото. Когда будет фото: <img src="fariza.webp" alt="Фариза"> вместо этого svg -->
+    <svg class="ph" viewBox="0 0 220 280" aria-hidden="true">
+      <path d="M52 132c-6-62 22-104 58-104s64 42 58 104c-4 30-10 46-10 46H62s-6-16-10-46z" fill="#c9bfa9"/>
+      <circle cx="110" cy="86" r="44" fill="#ddd3bf"/>
+      <path d="M10 280c0-70 40-108 100-108s100 38 100 108z" fill="#ddd3bf"/>
+      <text x="110" y="250" text-anchor="middle" font-family="Onest, sans-serif" font-size="12" font-weight="600" fill="#8b8371">Фаризаның фотосы</text>
+    </svg>
+
+    <div class="gift" role="img" aria-label="Сабаққа қатысушыларға [N] ноутбук сыйлыққа">
+      <div class="ribbon" aria-hidden="true">🎁</div>
+      <svg viewBox="0 0 120 80" aria-hidden="true">
+        <rect x="18" y="6" width="84" height="54" rx="5" fill="#2b2f36"/>
+        <rect x="22" y="10" width="76" height="46" rx="2" fill="#e9f4ee"/>
+        <path d="M30 20h34M30 28h50M30 36h26M30 44h42" stroke="#12a383" stroke-width="3" stroke-linecap="round"/>
+        <path d="M6 62h108l-6 9a6 6 0 0 1-5 3H17a6 6 0 0 1-5-3z" fill="#c9ced5"/>
+        <rect x="48" y="63" width="24" height="3" rx="1.5" fill="#9aa2ad"/>
+      </svg>
+      <div class="cap"><b>[N] ноутбук</b><span>сыйлыққа</span></div>
+    </div>
+
+    <div class="who">
+      <strong>Фариза [Тегі]</strong>
+      <ul>
+        <li>ИИ-менеджерлер жасайтын маман</li>
+        <li>[N] компанияға ИИ-менеджер орнатқан</li>
+        <li>[Компания / жоба атауы]</li>
+        <li>[Тағы бір регалия]</li>
+      </ul>
+    </div>
+  </div>
+
+  <form id="form" novalidate>
+    <label for="phone">Сабаққа қатысу үшін нөміріңізді жазыңыз</label>
+    <div class="field" id="field">
+      <span class="flag" aria-hidden="true">🇰🇿</span>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+             placeholder="+7 (000) 000-00-00" maxlength="18" aria-describedby="error">
+    </div>
+    <p class="error" id="error" role="alert"></p>
+    <button id="btn" type="submit">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.05c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07c0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29z"/></svg>
+      <span id="btnText">Тіркелемін</span>
+    </button>
+    <p class="consent">Тіркелу арқылы жеке деректеріңізді өңдеуге келісім бересіз.<br>Сабақ сілтемесін WhatsApp-қа жібереміз.</p>
+  </form>
+
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var input = document.getElementById('phone');
+  var field = document.getElementById('field');
+  var err = document.getElementById('error');
+
+  function national(raw) {
+    var d = raw.replace(/\D/g, '');
+    if (/^\s*\+\s*7/.test(raw)) d = d.slice(1);
+    else if (d.length >= 11 && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+    return d.slice(0, 10);
+  }
+  function format(n) {
+    var s = '+7';
+    if (n.length) s += ' (' + n.slice(0, 3);
+    if (n.length > 3) s += ') ' + n.slice(3, 6);
+    if (n.length > 6) s += '-' + n.slice(6, 8);
+    if (n.length > 8) s += '-' + n.slice(8, 10);
+    return s;
+  }
+  input.addEventListener('input', function () {
+    input.value = format(national(input.value));
+    field.classList.remove('bad'); err.className = 'error'; err.textContent = '';
+  });
+  input.addEventListener('focus', function () { if (!input.value) input.value = '+7'; });
+  input.addEventListener('blur', function () { if (input.value === '+7') input.value = ''; });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = national(input.value);
+    if (!(n.length === 10 && n[0] === '7')) {
+      field.classList.add('bad');
+      err.textContent = 'Телефон нөмірін толық әрі дұрыс жазыңыз';
+      input.focus();
+      return;
+    }
+    if (WHATSAPP_URL) { location.href = WHATSAPP_URL; return; }
+    err.className = 'error ok';
+    err.textContent = 'Демо: мұнда адам WhatsApp тобына өтеді';
+  });
+
+  // Дата ближайшего вебинара (Алматы, UTC+5): до 21:00 — сегодня, после — завтра
+  var MONTHS = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+  var almaty = new Date(Date.now() + 5 * 3600 * 1000);
+  var day = Date.UTC(almaty.getUTCFullYear(), almaty.getUTCMonth(), almaty.getUTCDate());
+  if (almaty.getUTCHours() >= WEBINAR_HOUR) day += 864e5;
+  var first = Date.parse(FIRST_WEBINAR + 'T00:00:00Z');
+  if (first > day) day = first;
+  var d = new Date(day);
+  document.getElementById('webDate').textContent = d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' · ';
+})();
+</script>
+</body>
+</html>
