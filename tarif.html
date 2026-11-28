@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f0e4">
-<meta name="robots" content="noindex">
 <title>Оқу тарифтері — ИИ-менеджер | Фариза Балтабайқызы</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="description" content="ИИ-менеджер мамандығы бойынша оқу тарифтері.">
+<meta name="robots" content="noindex">
 
 <script>
 /* =====================================================================
@@ -39,19 +39,17 @@ var TARIFFS = [
     dark: false,
     items: [
       '4 апта онлайн оқу, аптасына 2 тікелей сабақ',
-      'Нөлден бастап ИИ-менеджер жасау: ChatGPT және Claude',
+      'Нөлден бастап ИИ-менеджер жасау',
       'ИИ-менеджерді WhatsApp, Instagram және CRM-ге қосу',
-      '3 дайын жоба: сату менеджері, клиент жазатын менеджер, қолдау қызметі',
       'Жабық чат пен куратор қолдауы — 2 ай',
       'Сабақ жазбаларына 6 ай қолжетімділік'
     ],
     gifts: [
-      'Дайын промпттар мен сценарийлер жинағы',
       'ИИ-менеджерді компанияларға сату скрипті'
     ],
     price: '390 000 ₸',
     installment: 'айына 32 500 ₸-ден',
-    laptopsLeft: 0
+    laptopsLeft: 10
   },
   {
     name: 'ОФФЛАЙН',
@@ -67,12 +65,12 @@ var TARIFFS = [
       'Сабақ жазбаларына 12 ай қолжетімділік'
     ],
     gifts: [
-      'Онлайн тарифтегі барлық сыйлықтар',
+      'ИИ-менеджерді компанияларға сату скрипті',
       'Алғашқы клиентпен келіссөзге жеке көмек'
     ],
     price: '790 000 ₸',
     installment: 'айына 65 800 ₸-ден',
-    laptopsLeft: 0
+    laptopsLeft: 10
   }
 ];
 
@@ -84,7 +82,7 @@ var REVIEWS = [];
 // Частые вопросы.
 var FAQ_TITLE = 'Жиі қойылатын сұрақтар';
 var FAQ = [
-  { q: 'Бағдарламалауды білмесем болады ма?', a: 'Иә. Барлығын нөлден, код жазбай, ChatGPT және Claude арқылы үйретеміз.' },
+  { q: 'Бағдарламалауды білмесем болады ма?', a: 'Иә. Барлығын нөлден, код жазбай үйретеміз.' },
   { q: 'Қуатты компьютер керек пе?', a: 'Жоқ. Интернеті бар кез келген ноутбук жеткілікті.' },
   { q: 'Аптасына қанша уақыт керек?', a: 'Сабақтар мен тапсырмаларға аптасына 5–7 сағат.' },
   { q: 'Сабақты өткізіп алсам ше?', a: 'Барлық сабақтың жазбасы қалады, кез келген уақытта қарай аласыз.' }
@@ -290,7 +288,7 @@ var FAQ = [
       ? 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent('Сәлеметсіз бе! «' + t.name + '» тарифі бойынша орын алғым келеді')
       : '#';
     var laptop = t.laptopsLeft > 0
-      ? '<div class="laptop"><div class="txt"><b>Сатып алушыларға ноутбук сыйлыққа</b><span class="left">Қалғаны: ' + esc(t.laptopsLeft) + '</span></div><div class="pic">' + LAPTOP_SVG + '</div></div>'
+      ? '<div class="laptop"><div class="txt"><b>Алғашқы ' + esc(t.laptopsLeft) + ' сатып алушыға — ноутбук</b><span class="left">Қалғаны: ' + esc(t.laptopsLeft) + ' / ' + esc(t.laptopsLeft) + '</span></div><div class="pic">' + LAPTOP_SVG + '</div></div>'
       : '';
     return '<section class="card' + (t.dark ? ' dark' : '') + '">' +
       (t.badge ? '<div class="badge">' + esc(t.badge) + '</div>' : '') +
