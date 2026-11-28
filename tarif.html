@@ -47,7 +47,9 @@ var TARIFFS = [
     gifts: [
       'ИИ-менеджерді компанияларға сату скрипті'
     ],
+    oldPrice: '650 000 ₸',
     price: '390 000 ₸',
+    discount: '−40%',
     installment: 'айына 32 500 ₸-ден',
     laptopsLeft: 10
   },
@@ -68,7 +70,9 @@ var TARIFFS = [
       'ИИ-менеджерді компанияларға сату скрипті',
       'Алғашқы клиентпен келіссөзге жеке көмек'
     ],
+    oldPrice: '1 200 000 ₸',
     price: '790 000 ₸',
+    discount: '−34%',
     installment: 'айына 65 800 ₸-ден',
     laptopsLeft: 10
   }
@@ -190,7 +194,25 @@ var FAQ = [
   .laptop svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.22)); }
 
   .price { margin-top: auto; padding-top: 15px; text-align: center; }
-  .price strong { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .price .webi {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px;
+    background: rgba(18,163,131,.12); color: var(--green-dark);
+    font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .card.dark .price .webi { background: rgba(240,217,160,.14); }
+  .price .webi i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .price .row2 { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px; }
+  .price s { font-size: 15px; font-weight: 600; color: var(--muted); text-decoration-thickness: 2px; text-decoration-color: #f14635; }
+  .price .off {
+    padding: 2px 8px; border-radius: 8px; background: #f14635; color: #fff;
+    font-family: Montserrat, Onest, sans-serif; font-size: 12.5px; font-weight: 800;
+    transform: rotate(-3deg);
+  }
+  .price strong { display: block; margin-top: 2px; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .price .save { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .price .save b { color: var(--green-dark); }
   .price .inst { display: inline-block; margin-top: 5px; padding: 3px 10px; border-radius: 999px; background: #f14635; color: #fff; font-size: 11.5px; font-weight: 700; }
   .deadline { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--muted); text-align: center; }
 
@@ -241,7 +263,7 @@ var FAQ = [
   .faq summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 14px; }
   .faq p { padding: 0 14px 13px; font-size: 13px; font-weight: 500; line-height: 1.5; color: #4a4f57; }
 
-  @media (prefers-reduced-motion: reduce) { .btn::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn::after, .price .webi i { animation: none; } }
 </style>
 
 </head>
@@ -274,6 +296,8 @@ var FAQ = [
     '<rect x="48" y="63" width="24" height="3" rx="1.5" fill="#9aa2ad"/></svg>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(s) { return Number(String(s).replace(/\D/g, '')) || 0; }
+  function saving(a, b) { return (num(a) - num(b)).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸'; }
   function list(arr) { return arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
 
   document.getElementById('title').innerHTML = TITLE;
@@ -296,7 +320,11 @@ var FAQ = [
       (t.sub ? '<div class="sub">' + esc(t.sub) + '</div>' : '') +
       '<ul class="items">' + list(t.items) + '</ul>' +
       (t.gifts && t.gifts.length ? '<div class="gifts">' + laptop + '<span class="tag">Сыйлыққа</span><ul>' + list(t.gifts) + '</ul></div>' : '') +
-      '<div class="price"><strong>' + esc(t.price) + '</strong>' +
+      '<div class="price">' +
+        (t.oldPrice ? '<span class="webi"><i></i>Тек вебинар кезінде</span>' +
+          '<div class="row2"><s>' + esc(t.oldPrice) + '</s>' + (t.discount ? '<span class="off">' + esc(t.discount) + '</span>' : '') + '</div>' : '') +
+        '<strong>' + esc(t.price) + '</strong>' +
+        (t.oldPrice ? '<span class="save">Үнемдеу: <b>' + saving(t.oldPrice, t.price) + '</b></span>' : '') +
         (t.installment ? '<span class="inst">Kaspi бөліп төлеу: ' + esc(t.installment) + '</span>' : '') +
       '</div>' +
       '<a class="btn" data-i="' + i + '" href="' + href + '" target="_blank" rel="noopener">' + WA_ICON + 'Орын аламын</a>' +
