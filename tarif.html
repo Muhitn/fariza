@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e4">
+<meta name="robots" content="noindex">
+<title>Оқу тарифтері — ИИ-менеджер | Фариза Балтабайқызы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="description" content="ИИ-менеджер мамандығы бойынша оқу тарифтері.">
+
+<script>
+/* =====================================================================
+   НАСТРОЙКИ — всё содержание страницы меняется только здесь
+   ===================================================================== */
+
+// Заголовок. Часть между <b> и </b> выделяется зелёным.
+var TITLE = 'ИИ-менеджер мамандығын меңгеріп, <b>табысыңды өсір</b>';
+
+// Номер WhatsApp без плюса и пробелов. Пусто = кнопка показывает подсказку.
+var WHATSAPP_PHONE = '';   // например '77001234567'
+
+// Настоящий срок, до которого действует цена. Пусто = строка не показывается.
+var DEADLINE = '';         // например '1 желтоқсан'
+
+// Дата старта потока. Пусто = строка не показывается.
+var START_DATE = '';       // например '8 желтоқсан'
+
+// Ноутбуки в подарок: настоящий остаток у каждого тарифа (поле laptopsLeft). 0 = блока нет.
+// Обновляйте вручную, когда ноутбуки разбирают.
+
+// Тарифы. installment — Kaspi рассрочка (пусто = строки нет).
+var TARIFFS = [
+  {
+    name: 'ОНЛАЙН',
+    sub: 'Жаңадан бастаушыларға',
+    badge: '',
+    dark: false,
+    items: [
+      '4 апта онлайн оқу, аптасына 2 тікелей сабақ',
+      'Нөлден бастап ИИ-менеджер жасау: ChatGPT және Claude',
+      'ИИ-менеджерді WhatsApp, Instagram және CRM-ге қосу',
+      '3 дайын жоба: сату менеджері, клиент жазатын менеджер, қолдау қызметі',
+      'Жабық чат пен куратор қолдауы — 2 ай',
+      'Сабақ жазбаларына 6 ай қолжетімділік'
+    ],
+    gifts: [
+      'Дайын промпттар мен сценарийлер жинағы',
+      'ИИ-менеджерді компанияларға сату скрипті'
+    ],
+    price: '390 000 ₸',
+    installment: 'айына 32 500 ₸-ден',
+    laptopsLeft: 0
+  },
+  {
+    name: 'ОФФЛАЙН',
+    sub: 'Кәсіпкерлерге арналған пакет',
+    badge: 'VIP',
+    dark: true,
+    items: [
+      '«Онлайн» тарифіндегінің бәрі',
+      'Фаризамен 3 жеке кеңес',
+      'Өз компанияңызға ИИ-менеджерді бірге орнатамыз',
+      'Алматыда 3 оффлайн кездесу',
+      'Жабық чат пен қолдау — 4 ай',
+      'Сабақ жазбаларына 12 ай қолжетімділік'
+    ],
+    gifts: [
+      'Онлайн тарифтегі барлық сыйлықтар',
+      'Алғашқы клиентпен келіссөзге жеке көмек'
+    ],
+    price: '790 000 ₸',
+    installment: 'айына 65 800 ₸-ден',
+    laptopsLeft: 0
+  }
+];
+
+// Отзывы учеников (только настоящие). Пустой список [] = блок не показывается.
+//   name, role ('' можно), text, photo (файл или ''), image (скриншот или '').
+var REVIEWS_TITLE = 'Оқушылардың пікірлері';
+var REVIEWS = [];
+
+// Частые вопросы.
+var FAQ_TITLE = 'Жиі қойылатын сұрақтар';
+var FAQ = [
+  { q: 'Бағдарламалауды білмесем болады ма?', a: 'Иә. Барлығын нөлден, код жазбай, ChatGPT және Claude арқылы үйретеміз.' },
+  { q: 'Қуатты компьютер керек пе?', a: 'Жоқ. Интернеті бар кез келген ноутбук жеткілікті.' },
+  { q: 'Аптасына қанша уақыт керек?', a: 'Сабақтар мен тапсырмаларға аптасына 5–7 сағат.' },
+  { q: 'Сабақты өткізіп алсам ше?', a: 'Барлық сабақтың жазбасы қалады, кез келген уақытта қарай аласыз.' }
+];
+/* ===================================================================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* Тот же «изумрудно-кремовый» стиль, что у вебинарной страницы. Одна светлая тема. */
+  :root {
+    --bg: #f6f0e4;
+    --ink: #17191c;
+    --muted: #8b8371;
+    --green: #12a383;
+    --green-dark: #0f766e;
+    --gold: #f0d9a0;
+    --card: #fffdf8;
+    --line: #e6dcc8;
+    --em-1: #12493c;
+    --em-2: #0b2f27;
+    --em-ink: #f8f3e6;
+    --em-muted: #a9c2b8;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: Onest, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex; justify-content: center;
+    padding-block: 12px calc(28px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  main { width: 100%; max-width: 440px; }
+  h1, h2, .name, .price strong, .btn, .badge, .laptop b { font-family: Montserrat, Onest, sans-serif; }
+
+  h1 { text-align: center; font-size: clamp(17px, 5vw, 21px); line-height: 1.25; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+  h1 b { color: var(--green-dark); }
+  .meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .meta span { padding: 4px 10px; border-radius: 999px; background: #ebe2d0; font-size: 11px; font-weight: 700; }
+  .meta span.hot { background: var(--gold); }
+
+  /* Тарифы: на телефоне листаются вбок, на широком экране стоят рядом */
+  #cards {
+    display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px 22px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  #cards::-webkit-scrollbar { display: none; }
+  .dots { display: flex; justify-content: center; gap: 7px; margin-top: -10px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: #d8ceb9; transition: width .2s, background .2s; }
+  .dots i.on { width: 20px; border-radius: 4px; background: var(--green); }
+  @media (min-width: 720px) {
+    main { max-width: 860px; }
+    #cards { overflow: visible; margin: 0; padding: 0 0 22px; }
+    #cards .card { flex: 1 1 0; }
+    .dots { display: none; }
+  }
+
+  .card {
+    position: relative; flex: 0 0 86%; scroll-snap-align: center;
+    display: flex; flex-direction: column;
+    margin-top: 18px; padding: 18px 16px 14px; border-radius: 18px;
+    background: var(--card); border: 1px solid var(--line);
+  }
+  .card.dark {
+    --green: var(--gold); --green-dark: var(--gold); --line: rgba(240,217,160,.28); --muted: var(--em-muted);
+    background: linear-gradient(165deg, var(--em-1) 0%, var(--em-2) 100%);
+    color: var(--em-ink); border: 0; box-shadow: 0 18px 40px rgba(11,47,39,.4);
+  }
+  .badge {
+    position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    padding: 4px 14px; border-radius: 999px; background: var(--gold); color: var(--ink);
+    font-size: 10px; font-weight: 800; letter-spacing: .14em; white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,.18);
+  }
+  .name { text-align: center; font-size: 16px; font-weight: 800; letter-spacing: .22em; margin-right: -.22em; }
+  .card.dark .name { color: var(--gold); }
+  .sub { margin-top: 3px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+  .items { list-style: none; margin-top: 10px; }
+  .items li { position: relative; padding: 3.5px 0 3.5px 18px; font-size: 13px; font-weight: 600; line-height: 1.38; }
+  .items li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+  .gifts { position: relative; margin-top: 11px; padding: 11px 13px; border-radius: 16px; background: #e9f4ee; }
+  .card.dark .gifts { background: rgba(255,255,255,.07); border: 1px solid rgba(240,217,160,.4); }
+  .gifts .tag {
+    display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px;
+    background: var(--gold); color: var(--ink); font-size: 10.5px; font-weight: 700;
+  }
+  .gifts ul { list-style: none; }
+  .gifts li { position: relative; padding: 3px 0 3px 18px; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+  .gifts li::before { content: "🎁"; position: absolute; left: -1px; top: 3px; font-size: 10px; }
+
+  .laptop { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; padding-bottom: 10px; border-bottom: 1px solid #cfe5da; }
+  .card.dark .laptop { border-bottom-color: rgba(240,217,160,.25); }
+  .laptop .txt { flex: 1; min-width: 0; }
+  .laptop b { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+  .laptop .left { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 11.5px; font-weight: 600; }
+  .laptop .pic { flex: none; width: 62px; }
+  .laptop svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.22)); }
+
+  .price { margin-top: auto; padding-top: 15px; text-align: center; }
+  .price strong { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .price .inst { display: inline-block; margin-top: 5px; padding: 3px 10px; border-radius: 999px; background: #f14635; color: #fff; font-size: 11.5px; font-weight: 700; }
+  .deadline { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--muted); text-align: center; }
+
+  .btn {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    height: 52px; margin-top: 12px; border-radius: 14px;
+    background: linear-gradient(100deg, #0f766e, #12a383);
+    color: #fff; font-size: 14.5px; font-weight: 700; text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,.18); box-shadow: 0 10px 22px rgba(15,118,110,.32);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card.dark .btn { background: linear-gradient(100deg, #e3c57e, #f6e7bd); color: var(--em-2); text-shadow: none; box-shadow: 0 12px 26px rgba(0,0,0,.3); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .btn svg { width: 21px; height: 21px; flex: none; fill: currentColor; }
+  .btn::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.65) 50%, transparent 100%);
+    transform: translateX(-130%) skewX(-18deg); animation: shine 2.5s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes shine { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(340%) skewX(-18deg); } }
+  .hint { min-height: 14px; margin-top: 6px; font-size: 11px; font-weight: 600; text-align: center; color: var(--muted); }
+
+  /* Отзывы */
+  section.block { margin-top: 30px; }
+  section.block h2 { text-align: center; font-size: clamp(16px, 4.6vw, 19px); font-weight: 700; letter-spacing: -.02em; }
+  .row { display: flex; gap: 12px; margin: 0 -16px; padding: 14px 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .review { flex: 0 0 82%; scroll-snap-align: center; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+  .review .who { display: flex; align-items: center; gap: 10px; }
+  .review .ava { flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(18,163,131,.16); color: var(--green-dark); display: grid; place-items: center; font-size: 18px; font-weight: 800; overflow: hidden; }
+  .review .ava img { width: 100%; height: 100%; object-fit: cover; }
+  .review .who b { display: block; font-size: 14.5px; font-weight: 700; }
+  .review .who span { display: block; font-size: 12px; color: var(--muted); }
+  .review p { font-size: 14px; font-weight: 500; line-height: 1.5; color: #3d434b; }
+  .review .shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+
+  /* FAQ */
+  .faq { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .faq details { border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 13px 14px; font-size: 13.5px; font-weight: 700;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-size: 20px; font-weight: 600; color: var(--green-dark); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 14px; }
+  .faq p { padding: 0 14px 13px; font-size: 13px; font-weight: 500; line-height: 1.5; color: #4a4f57; }
+
+  @media (prefers-reduced-motion: reduce) { .btn::after { animation: none; } }
+</style>
+
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div id="cards"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <section class="block" id="reviews" hidden>
+    <h2 id="reviewsTitle"></h2>
+    <div class="row" id="reviewsRow"></div>
+  </section>
+
+  <section class="block" id="faqBox" hidden>
+    <h2 id="faqTitle"></h2>
+    <div class="faq" id="faq"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.05c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07c0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29z"/></svg>';
+  var LAPTOP_SVG = '<svg viewBox="0 0 120 80" aria-hidden="true">' +
+    '<rect x="18" y="6" width="84" height="54" rx="5" fill="#2b2f36"/>' +
+    '<rect x="22" y="10" width="76" height="46" rx="2" fill="#e9f4ee"/>' +
+    '<path d="M30 20h34M30 28h50M30 36h26M30 44h42" stroke="#12a383" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M6 62h108l-6 9a6 6 0 0 1-5 3H17a6 6 0 0 1-5-3z" fill="#c9ced5"/>' +
+    '<rect x="48" y="63" width="24" height="3" rx="1.5" fill="#9aa2ad"/></svg>';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function list(arr) { return arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
+
+  document.getElementById('title').innerHTML = TITLE;
+
+  var meta = [];
+  if (START_DATE) meta.push('<span>Ағын басталады: ' + esc(START_DATE) + '</span>');
+  if (DEADLINE) meta.push('<span class="hot">Бұл баға ' + esc(DEADLINE) + ' дейін</span>');
+  document.getElementById('meta').innerHTML = meta.join('');
+
+  document.getElementById('cards').innerHTML = TARIFFS.map(function (t, i) {
+    var href = WHATSAPP_PHONE
+      ? 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent('Сәлеметсіз бе! «' + t.name + '» тарифі бойынша орын алғым келеді')
+      : '#';
+    var laptop = t.laptopsLeft > 0
+      ? '<div class="laptop"><div class="txt"><b>Сатып алушыларға ноутбук сыйлыққа</b><span class="left">Қалғаны: ' + esc(t.laptopsLeft) + '</span></div><div class="pic">' + LAPTOP_SVG + '</div></div>'
+      : '';
+    return '<section class="card' + (t.dark ? ' dark' : '') + '">' +
+      (t.badge ? '<div class="badge">' + esc(t.badge) + '</div>' : '') +
+      '<div class="name">' + esc(t.name) + '</div>' +
+      (t.sub ? '<div class="sub">' + esc(t.sub) + '</div>' : '') +
+      '<ul class="items">' + list(t.items) + '</ul>' +
+      (t.gifts && t.gifts.length ? '<div class="gifts">' + laptop + '<span class="tag">Сыйлыққа</span><ul>' + list(t.gifts) + '</ul></div>' : '') +
+      '<div class="price"><strong>' + esc(t.price) + '</strong>' +
+        (t.installment ? '<span class="inst">Kaspi бөліп төлеу: ' + esc(t.installment) + '</span>' : '') +
+      '</div>' +
+      '<a class="btn" data-i="' + i + '" href="' + href + '" target="_blank" rel="noopener">' + WA_ICON + 'Орын аламын</a>' +
+      '<div class="hint" data-hint></div>' +
+    '</section>';
+  }).join('');
+
+  // Пока нет номера WhatsApp — кнопка показывает подсказку вместо перехода
+  var btns = document.querySelectorAll('.btn');
+  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', function (e) {
+    if (WHATSAPP_PHONE) return;
+    e.preventDefault();
+    this.parentNode.querySelector('[data-hint]').textContent = 'Демо: мұнда WhatsApp ашылады';
+  });
+
+  // Точки: какой тариф сейчас на экране
+  var box = document.getElementById('cards'), cards = box.querySelectorAll('.card'), dots = document.getElementById('dots');
+  dots.innerHTML = TARIFFS.map(function () { return '<i></i>'; }).join('');
+  function mark() {
+    var mid = box.scrollLeft + box.clientWidth / 2, best = 0, bestD = Infinity;
+    for (var i = 0; i < cards.length; i++) {
+      var d = Math.abs(cards[i].offsetLeft - box.offsetLeft + cards[i].offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    for (var j = 0; j < dots.children.length; j++) dots.children[j].className = j === best ? 'on' : '';
+  }
+  box.addEventListener('scroll', mark, { passive: true });
+  mark();
+
+  if (REVIEWS.length) {
+    document.getElementById('reviewsTitle').textContent = REVIEWS_TITLE;
+    document.getElementById('reviewsRow').innerHTML = REVIEWS.map(function (r) {
+      var letter = (r.name || '?').charAt(0).toUpperCase();
+      return '<article class="review"><div class="who"><div class="ava">' +
+        (r.photo ? '<img src="' + esc(r.photo) + '" alt="">' : esc(letter)) + '</div>' +
+        '<div><b>' + esc(r.name) + '</b>' + (r.role ? '<span>' + esc(r.role) + '</span>' : '') + '</div></div>' +
+        (r.image ? '<img class="shot" src="' + esc(r.image) + '" alt="Пікір" loading="lazy">' : '') +
+        (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '</article>';
+    }).join('');
+    document.getElementById('reviews').hidden = false;
+  }
+
+  if (FAQ.length) {
+    document.getElementById('faqTitle').textContent = FAQ_TITLE;
+    document.getElementById('faq').innerHTML = FAQ.map(function (f) {
+      return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+    }).join('');
+    document.getElementById('faqBox').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
