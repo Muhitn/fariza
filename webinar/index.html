@@ -323,6 +323,15 @@ var FAQ = [
   .reg-card { top: 58px; bottom: auto !important; max-width: 176px !important; padding: 8px 12px !important; }
   .reg-card span { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 
+  .consent { margin-top: 6px; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .consent a { color: inherit; text-decoration: underline; }
+  .final .consent { color: #93a4b8; }
+  .foot { margin-top: 28px; padding: 18px 4px 0; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .foot p + p { margin-top: 8px; }
+  .foot b { color: var(--ink); font-weight: 700; }
+  .foot a { color: var(--ink); font-weight: 600; }
+  .foot .links, .foot .copy { text-align: center; }
+
   /* что будет на уроке */
   .learn { margin-top: 12px; display: grid; gap: 8px; list-style: none; counter-reset: n; }
   .learn li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 600; line-height: 1.35; counter-increment: n; }
@@ -460,6 +469,7 @@ var FAQ = [
       </form>
       <div class="timer" id="timer" hidden></div>
       <p class="cta-note" id="note1"></p>
+      <p class="consent">Тіркелу арқылы <a href="privacy.html">құпиялық саясатымен</a> келісесің</p>
     </div>
   </div>
 
@@ -509,7 +519,14 @@ var FAQ = [
       <p class="flash" hidden></p>
     </form>
     <p class="cta-note" id="note2"></p>
+    <p class="consent">Тіркелу арқылы <a href="privacy.html">құпиялық саясатымен</a> келісесің</p>
   </div>
+  <footer class="foot">
+    <p><b>Тәуекел туралы ескерту.</b> Трейдинг және қаржы нарықтарындағы сауда жоғары тәуекелмен байланысты: салынған қаражаттың бір бөлігін немесе барлығын жоғалтуға болады. Сайттағы нәтижелер мен сандар — эксперт пен оқушылардың жеке тәжірибесі, олар болашақ табысқа кепілдік бермейді және инвестициялық кеңес емес. Нәтиже әр адамның біліміне, тәжірибесіне және тәуекелді басқаруына байланысты.</p>
+    <p>Бұл сайт Meta Platforms, Inc. (Facebook, Instagram) компаниясының бөлігі емес және оларға тиесілі емес. Facebook және Instagram — Meta Platforms, Inc. тауар белгілері.</p>
+    <p class="links"><a href="privacy.html">Құпиялық саясаты</a> · <a href="https://t.me/+bZXwO-ul9O5iMDMy">Байланыс (Telegram)</a></p>
+    <p class="copy">© 2026 TDR · Бота</p>
+  </footer>
 </main>
 <div class="sticky" id="sticky" aria-hidden="true"><button class="btn wa" type="button" id="stickyBtn" tabindex="-1"></button></div>
 
