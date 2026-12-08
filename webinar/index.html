@@ -34,6 +34,8 @@ var AB_VARIANT = 'B';
 
 var CHANNEL = 'whatsapp';
 var WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/JkOjz1dqy81628RcGdSYnz';
+// Ссылка на группу берётся из Google-таблицы (лист «Ссылка», ячейка A2), опубликованной как CSV. Если пусто или не загрузилась — используется ссылка выше.
+var LINK_CSV_URL = '';
 var TELEGRAM_URL = 'https://t.me/+bZXwO-ul9O5iMDMy';
 
 // WhatsApp: номер в международном формате без + и пробелов, например '77011234567'.
@@ -654,6 +656,17 @@ var FAQ = [
   var TG_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>';
   if (CHANNEL !== 'telegram') document.documentElement.classList.add('wa');
   var waUrl = WHATSAPP_PHONE ? 'https://wa.me/' + String(WHATSAPP_PHONE).replace(/\D/g, '') + '?text=' + encodeURIComponent(WHATSAPP_TEXT) : '';
+  var liveLink = '';
+  if (LINK_CSV_URL && window.fetch) {
+    try {
+      var ctl = window.AbortController ? new AbortController() : null;
+      if (ctl) setTimeout(function () { ctl.abort(); }, 4000);
+      fetch(LINK_CSV_URL + (LINK_CSV_URL.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { var m = t.match(/https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/); if (m) liveLink = m[0]; })
+        .catch(function () {});
+    } catch (err) {}
+  }
   var whenEl = document.getElementById('when'); if (WHEN) whenEl.textContent = WHEN; else whenEl.hidden = true;
   document.getElementById('formH').textContent = FORM_TITLE;
   document.getElementById('formS').textContent = FORM_SUB;
@@ -691,7 +704,7 @@ var FAQ = [
       try { if (LEAD_WEBHOOK) fetch(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body: data }).catch(function () {}); } catch (err) {}
       try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Вариант ' + AB_VARIANT }); } catch (err) {}
       setTimeout(function () {
-        var go = CHANNEL === 'telegram' ? TELEGRAM_URL : (WHATSAPP_GROUP_URL || waUrl);
+        var go = CHANNEL === 'telegram' ? TELEGRAM_URL : (liveLink || WHATSAPP_GROUP_URL || waUrl);
         if (go) { location.href = go; }
         else { btn.disabled = false; msg.hidden = false; msg.style.color = 'var(--up-dark)'; msg.textContent = 'Тіркелдің! (Сілтеме әлі қойылмаған)'; }
       }, 350);
