@@ -663,7 +663,7 @@ var FAQ = [
       if (ctl) setTimeout(function () { ctl.abort(); }, 4000);
       fetch(LINK_CSV_URL + (LINK_CSV_URL.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.text(); })
-        .then(function (t) { var m = t.match(/https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/); if (m) liveLink = m[0]; })
+        .then(function (t) { var m = t.match(/https:\/\/(?:chat\.whatsapp\.com|wa\.me)\/[^\s"',]+/); if (m) liveLink = m[0]; })
         .catch(function () {});
     } catch (err) {}
   }
